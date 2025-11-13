@@ -1,4 +1,8 @@
 <?php
+session_start();
+require_once('./auth/check-auth.php');
+checkStudent();
+
 include('./partials/header.php');
 include('./conn/conn.php');
 

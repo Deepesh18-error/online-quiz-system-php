@@ -1,4 +1,8 @@
 <?php
+session_start();
+require_once('./auth/check-auth.php');
+checkTeacher();
+
 include('./partials/header.php');
 include('./conn/conn.php');
 include('./conn/db_functions.php');
@@ -52,7 +56,7 @@ $attempts = $recentAttempts->fetchAll(PDO::FETCH_ASSOC);
         <div class="ml-auto">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="./index.php">Log out</a>
+                    <a class="nav-link" href="./endpoint/logout.php">Log out</a>
                 </li>
             </ul>
         </div>

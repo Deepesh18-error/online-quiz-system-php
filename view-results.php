@@ -1,7 +1,11 @@
 <?php
 session_start();
+require_once('./auth/check-auth.php');
+checkStudent();
+
 include('./partials/header.php');
 include('./conn/conn.php');
+
 
 if (!isset($_GET['quiz_id'])) {
     header('Location: student.php');
@@ -24,10 +28,12 @@ if (!$quiz) {
 // Fetch user's attempts for this quiz
 $stmtAttempts = $conn->prepare("
     SELECT * FROM tbl_attempts 
-    WHERE quiz_id = :quiz_id 
+    WHERE quiz_id = :quiz_id AND user_id = :user_id
     ORDER BY attempt_date DESC
 ");
 $stmtAttempts->bindParam(':quiz_id', $quizID);
+$stmtAttempts->bindParam(':user_id', $_SESSION['user_id']);
+
 $stmtAttempts->execute();
 $attempts = $stmtAttempts->fetchAll();
 

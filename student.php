@@ -1,7 +1,11 @@
 <?php
+session_start();
+require_once('./auth/check-auth.php');
+checkStudent();
 include('./partials/header.php');
 include('./conn/conn.php');
 ?>
+
 
 <style>
     /* Override body background for student dashboard */
@@ -356,7 +360,7 @@ include('./conn/conn.php');
             <div class="ml-auto">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="./index.php">Log out</a>
+                        <a class="nav-link" href="./endpoint/logout.php">Log out</a>
                     </li>
                 </ul>
             </div>
@@ -397,16 +401,18 @@ include('./conn/conn.php');
                     q.*,
                     COUNT(DISTINCT ques.question_id) as total_questions,
                     (SELECT total_score FROM tbl_attempts 
-                     WHERE quiz_id = q.quiz_id 
-                     ORDER BY total_score DESC LIMIT 1) as best_score,
+                    WHERE quiz_id = q.quiz_id AND user_id = :user_id
+                    ORDER BY total_score DESC LIMIT 1) as best_score,
                     (SELECT COUNT(*) FROM tbl_attempts 
-                     WHERE quiz_id = q.quiz_id) as attempt_count
+                    WHERE quiz_id = q.quiz_id AND user_id = :user_id) as attempt_count
                 FROM tbl_quizzes q
                 LEFT JOIN tbl_questions ques ON q.quiz_id = ques.quiz_id
                 WHERE q.is_active = 1
                 GROUP BY q.quiz_id
                 ORDER BY q.created_at DESC
             ");
+            $stmt->bindParam(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
+            $stmt->bindParam(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
             $stmt->execute();
             $quizzes = $stmt->fetchAll();
 

@@ -1,30 +1,17 @@
 <?php
+session_start();
 
-include ('./partials/header.php');
-include ('./conn/conn.php');
+// If logged in, redirect to appropriate dashboard
+if (isset($_SESSION['user_id'])) {
+    if ($_SESSION['user_type'] === 'teacher') {
+        header('Location: teacher.php');
+    } else {
+        header('Location: student.php');
+    }
+    exit();
+}
+
+// Otherwise, redirect to login
+header('Location: login.php');
+exit();
 ?>
-
-<div class="main">
-    <div class="main-container">
-    <h1>Online Quiz App</h1>
-        <div class="border-line"></div>
-
-            <div class="selection-container">
-                <h3>Select user type</h3>
-                <div class="user-selection-button">
-                <a href="student.php">
-                    <button>Student</button>
-                </a>
-
-                <a href="teacher.php">
-                    <button>Teacher</button>
-                </a>
-
-            </div>
-
-        </div>
-    </div>
-
-</div>
-
-<?php include ('./partials/footer.php') ?>
